@@ -1,3 +1,13 @@
+class Expense:
+    def __init__(self, description, amount):
+        self.description = description
+        self.amount = amount
+
+    def show(self):
+        print(f"{self.description}: {self.amount}")
+
+
+
 def add_expense(description, amount):
     with open("../expenses.txt", "a") as file:
         file.write(f"{description},{amount}\n")
@@ -36,11 +46,10 @@ def load_all_expenses():
             for line in file:
                 parts = line.strip().split(",")
                 amount = float(parts[1])
-                expenses.append([parts[0], amount])
+                expenses.append(Expense(parts[0], amount))
     except FileNotFoundError:
         pass
     return expenses
-
 
 
 
@@ -59,8 +68,8 @@ while True:
         elif number == 2:
             print(f"Total: {load_expenses()}")
         elif number == 3:
-            for product, price in load_all_expenses():
-                print(f"{product}: {price}")
+            for expense in load_all_expenses():
+                expense.show()
         elif number == 4:
             print("Quitting...")
             break
